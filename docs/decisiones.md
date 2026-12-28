@@ -1,0 +1,40 @@
+# Decisiones técnicas
+
+Una entrada por decisión importante: qué se decidió, por qué y qué inconveniente tiene.
+
+## 001 - VirtualBox como hipervisor
+
+- **Fecha:** 2026-12-28
+- **Decisión:** usar VirtualBox sobre Windows 10.
+- **Alternativas:** VMware, Proxmox.
+- **Motivo:** ya está instalado y permite redes internas aisladas.
+- **Inconveniente:** el soporte de VLAN etiquetadas hacia una red física depende del adaptador y su driver.
+
+## 002 - Segmentación con OPNsense
+
+- **Fecha:** 2026-12-28
+- **Decisión:** una red virtual por zona, con OPNsense como router y firewall.
+- **Alternativas:** una sola red plana; VLAN 802.1Q desde el principio.
+- **Motivo:** permite practicar routing y filtrado sin hardware adicional.
+- **Inconveniente:** FW01 necesita siete interfaces, y a partir de la quinta se configuran con VBoxManage.
+
+## 003 - MGMT en modo Host-only
+
+- **Fecha:** 2026-12-28
+- **Decisión:** usar Host-only para MGMT e Internal Network para el resto de zonas.
+- **Motivo:** el host necesita acceder a las interfaces web de administración.
+- **Inconveniente:** el host queda conectado a esa zona, así que su acceso debe restringirse.
+
+## 004 - Monitorización antes que ataques
+
+- **Fecha:** 2026-12-28
+- **Decisión:** instalar Wazuh y Sysmon antes de ejecutar el primer ataque.
+- **Motivo:** cada ataque debe dejar telemetría desde el primer intento.
+- **Inconveniente:** la parte ofensiva empieza más tarde.
+
+## 005 - Sin switch físico en la v1
+
+- **Fecha:** 2026-12-28
+- **Decisión:** mantener toda la red de la v1 virtualizada.
+- **Motivo:** el tráfico entre las VMs no sale del host.
+- **Inconveniente:** no se practica cableado ni switching real.

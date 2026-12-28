@@ -1,0 +1,42 @@
+# Máquinas virtuales e imágenes
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.vbox
+*.vbox-prev
+*.ova
+*.ovf
+*.iso
+*.img
+*.bz2
+
+# Secretos
+.env
+*.key
+*.pem
+*.pfx
+*.p12
+*.kdbx
+*.ovpn
+wg*.conf
+
+# Material de ataques
+*.kirbi
+*.ccache
+*.dmp
+*.dit
+*.hive
+hashes*
+
+# Evidencias sin revisar y copias de configuración
+privado/
+config-*.xml
+
+# Capturas de tráfico
+*.pcap
+*.pcapng
+
+# Sistema
+Thumbs.db
+.DS_Store

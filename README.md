@@ -1,1 +1,33 @@
 # ADResearchLab
+
+Laboratorio virtual de Active Directory para ejecutar ataques controlados, detectarlos y documentar cómo mitigarlos.
+
+> Todo se ejecuta en un entorno propio y aislado, con fines educativos.
+
+## Objetivo de la v1
+
+Un ataque documentado de principio a fin: ejecución, logs, regla Sigma probada y mitigación.
+
+## Estado
+
+| Módulo | Estado |
+|---|---|
+| Comprobación del host | En curso |
+| FW01 (OPNsense) y redes | Pendiente |
+| DC01 y dominio `adlab.test` | Pendiente |
+| WS01 unido al dominio | Pendiente |
+| SIEM01 (Wazuh) y Sysmon | Pendiente |
+| ATTACK01 y primer ataque | Pendiente |
+
+Estados: Pendiente, En curso, Probado.
+
+## Documentación
+
+- [Arquitectura](docs/arquitectura.md)
+- [Decisiones técnicas](docs/decisiones.md)
+- [Diario](docs/diario/)
+- [Plantilla de ataque](docs/plantilla-ataque.md)
+
+## Más adelante
+
+Raspberry Pi como sede remota por VPN, Samba4, CTI, asistente SOC con IA, DMZ y VLAN 802.1Q.

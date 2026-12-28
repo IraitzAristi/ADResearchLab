@@ -38,3 +38,18 @@ Una entrada por decisión importante: qué se decidió, por qué y qué inconven
 - **Decisión:** mantener toda la red de la v1 virtualizada.
 - **Motivo:** el tráfico entre las VMs no sale del host.
 - **Inconveniente:** no se practica cableado ni switching real.
+
+## 006 - Assumed breach como escenario de la v1
+
+- **Fecha:** 2026-12-28
+- **Decisión:** el atacante parte con las credenciales de un usuario normal del dominio.
+- **Alternativas:** ataque externo completo a través de un servidor web en la DMZ.
+- **Motivo:** permite centrarse en Active Directory con las cinco máquinas de la v1.
+- **Inconveniente:** no cubre el acceso inicial, que queda para la v2.
+
+## 007 - Red ATTACK separada
+
+- **Fecha:** 2026-12-28
+- **Decisión:** conectar Kali a una zona propia de FW01.
+- **Motivo:** permite aislarlo, controlar qué puertos alcanza y registrar su tráfico hacia CORP.
+- **Inconveniente:** es una simplificación de laboratorio; una empresa real no tendría una red para el atacante.

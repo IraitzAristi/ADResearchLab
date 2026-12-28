@@ -30,7 +30,7 @@ wg*.conf
 hashes*
 
 # Evidencias sin revisar y copias de configuración
-privado/
+private/
 config-*.xml
 
 # Capturas de tráfico

@@ -68,3 +68,26 @@ Una entrada por decisión importante: qué se decidió, por qué y qué inconven
 - **Decisión:** permitir a CORP la salida a Internet y bloquear el resto de redes privadas.
 - **Motivo:** separa las zonas del laboratorio y protege la red doméstica del host.
 - **Inconveniente:** cada comunicación nueva entre zonas, como la de Wazuh, necesitará su propia regla.
+
+## 010 - OU propias bajo ADLAB
+
+- **Fecha:** 2026-12-29
+- **Decisión:** crear una OU raíz `ADLAB` con usuarios, equipos y grupos separados.
+- **Alternativas:** usar los contenedores `Users` y `Computers`.
+- **Motivo:** las OU permiten aplicar políticas distintas a cada tipo de cuenta o equipo.
+- **Inconveniente:** los equipos nuevos aparecen en `Computers` y hay que moverlos.
+
+## 011 - DHCP en DC01
+
+- **Fecha:** 2026-12-29
+- **Decisión:** repartir las direcciones de CORP desde DC01.
+- **Alternativas:** DHCP en OPNsense o IP fijas.
+- **Motivo:** integra DHCP, DNS y dominio, como en muchas redes de empresa con Windows.
+- **Inconveniente:** si DC01 está apagado, los equipos no reciben configuración.
+
+## 012 - Mantener el hypervisor de Windows en el host
+
+- **Fecha:** 2026-12-29
+- **Decisión:** no desactivarlo, y asignar 3 vCPU a WS01 para evitar el fallo de arranque.
+- **Motivo:** desactivarlo dejaría sin funcionar WSL2.
+- **Inconveniente:** VirtualBox funciona más lento.

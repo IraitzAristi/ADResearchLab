@@ -36,9 +36,17 @@ El host usa la IP 10.10.60.2 dentro de MGMT.
 |---|---|---|---|---|
 | FW01 | OPNsense | 3 GB | 2 | 20 GB |
 | DC01 | Windows Server 2022 | 4 GB | 2 | 80 GB |
-| WS01 | Windows 11 | 4 GB | 2 | 80 GB |
+| WS01 | Windows 11 | 4 GB | 3 | 80 GB |
 | SIEM01 | Ubuntu Server + Wazuh | 8 GB | 4 | 150 GB |
 | ATTACK01 | Kali Linux | 4 GB | 2 | 60 GB |
+
+## Direcciones de CORP
+
+| Equipo | IP | Asignación |
+|---|---|---|
+| FW01 | 10.10.10.1 | Fija |
+| DC01 | 10.10.10.10 | Fija |
+| Equipos de empleados | 10.10.10.100 a 199 | DHCP desde DC01 |
 
 ## Política entre zonas
 

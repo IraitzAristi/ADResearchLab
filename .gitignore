@@ -40,3 +40,7 @@ config-*.xml
 # Sistema
 Thumbs.db
 .DS_Store
+
+# Registros sin revisar
+*.log
+*.log.*

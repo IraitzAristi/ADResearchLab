@@ -17,8 +17,9 @@ Un ataque documentado de principio a fin: ejecución, logs, regla Sigma probada 
 | FW01: reglas de CORP | Probado |
 | FW01: reglas de ATTACK | Pendiente |
 | DC01 y dominio `adlab.test` | Probado |
-| Estructura, usuarios y GPO | Pendiente |
-| WS01 unido al dominio | Pendiente |
+| OU, usuarios, grupos y DHCP | Probado |
+| WS01 unido al dominio | Probado |
+| Políticas de grupo (GPO) | Pendiente |
 | SIEM01 (Wazuh) y Sysmon | Pendiente |
 | ATTACK01 y primer ataque | Pendiente |
 
@@ -28,7 +29,8 @@ Estados: Pendiente, En curso, Probado.
 
 - [Arquitectura](docs/architecture.md)
 - [FW01: instalación, red y reglas](docs/fw01.md)
-- [DC01: instalación y dominio](docs/dc01.md)
+- [DC01: dominio, usuarios y DHCP](docs/dc01.md)
+- [WS01: equipo de empleado](docs/ws01.md)
 - [Decisiones técnicas](docs/decisions.md)
 - [Diario](docs/devlog/)
 - [Plantilla de ataque](docs/attack-template.md)

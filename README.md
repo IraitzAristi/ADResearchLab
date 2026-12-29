@@ -14,8 +14,10 @@ Un ataque documentado de principio a fin: ejecución, logs, regla Sigma probada 
 |---|---|
 | Comprobación del host | Probado |
 | FW01 (OPNsense): red base | Probado |
-| FW01: reglas de firewall | Pendiente |
-| DC01 y dominio `adlab.test` | Pendiente |
+| FW01: reglas de CORP | Probado |
+| FW01: reglas de ATTACK | Pendiente |
+| DC01 y dominio `adlab.test` | Probado |
+| Estructura, usuarios y GPO | Pendiente |
 | WS01 unido al dominio | Pendiente |
 | SIEM01 (Wazuh) y Sysmon | Pendiente |
 | ATTACK01 y primer ataque | Pendiente |
@@ -25,7 +27,8 @@ Estados: Pendiente, En curso, Probado.
 ## Documentación
 
 - [Arquitectura](docs/architecture.md)
-- [FW01: instalación y red base](docs/fw01.md)
+- [FW01: instalación, red y reglas](docs/fw01.md)
+- [DC01: instalación y dominio](docs/dc01.md)
 - [Decisiones técnicas](docs/decisions.md)
 - [Diario](docs/devlog/)
 - [Plantilla de ataque](docs/attack-template.md)

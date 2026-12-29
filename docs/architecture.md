@@ -42,8 +42,23 @@ El host usa la IP 10.10.60.2 dentro de MGMT.
 
 ## Política entre zonas
 
-CORP y ATTACK no tienen reglas, así que su tráfico entrante está bloqueado por defecto. MGMT conserva la regla de acceso que crea OPNsense para su LAN. Cada permiso se añade a esta tabla al crearlo.
+ATTACK no tiene reglas, así que su tráfico está bloqueado por defecto. MGMT conserva la regla de acceso que crea OPNsense para su LAN. Cada permiso se añade a esta tabla al crearlo.
 
 | Origen | Destino | Puerto | Motivo |
 |---|---|---|---|
-| | | | |
+| CORP | FW01 | 53 TCP/UDP | Resolución DNS |
+| CORP | FW01 | ICMP | Comprobar conexión |
+| CORP | Internet | Todos | Actualizaciones y activación |
+
+CORP tiene bloqueado y registrado el acceso a cualquier otra red privada.
+
+## Resolución DNS
+
+```mermaid
+flowchart LR
+    WS01 --> DC01[DC01<br/>adlab.test]
+    DC01 -->|nombres externos| FW01[FW01<br/>Unbound]
+    FW01 --> NET[Internet]
+```
+
+Los equipos del dominio deben usar solo a DC01 como servidor DNS.

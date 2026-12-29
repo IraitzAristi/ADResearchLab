@@ -53,3 +53,18 @@ Una entrada por decisión importante: qué se decidió, por qué y qué inconven
 - **Decisión:** conectar Kali a una zona propia de FW01.
 - **Motivo:** permite aislarlo, controlar qué puertos alcanza y registrar su tráfico hacia CORP.
 - **Inconveniente:** es una simplificación de laboratorio; una empresa real no tendría una red para el atacante.
+
+## 008 - Dominio adlab.test
+
+- **Fecha:** 2026-12-29
+- **Decisión:** crear un bosque nuevo con el dominio `adlab.test`.
+- **Alternativas:** `.local` o un dominio público propio.
+- **Motivo:** `.test` está reservado para pruebas y no puede coincidir con un dominio real de Internet.
+- **Inconveniente:** no permite obtener certificados públicos.
+
+## 009 - CORP aislada de las redes privadas
+
+- **Fecha:** 2026-12-29
+- **Decisión:** permitir a CORP la salida a Internet y bloquear el resto de redes privadas.
+- **Motivo:** separa las zonas del laboratorio y protege la red doméstica del host.
+- **Inconveniente:** cada comunicación nueva entre zonas, como la de Wazuh, necesitará su propia regla.

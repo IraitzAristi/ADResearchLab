@@ -91,3 +91,18 @@ Una entrada por decisión importante: qué se decidió, por qué y qué inconven
 - **Decisión:** no desactivarlo, y asignar 3 vCPU a WS01 para evitar el fallo de arranque.
 - **Motivo:** desactivarlo dejaría sin funcionar WSL2.
 - **Inconveniente:** VirtualBox funciona más lento.
+
+## 013 - SIEM en una red separada
+
+- **Fecha:** 2026-12-30
+- **Decisión:** colocar Wazuh en SOC y abrir desde CORP solo el puerto 1517.
+- **Alternativas:** instalarlo dentro de CORP.
+- **Motivo:** un equipo comprometido en CORP no puede llegar al panel ni a la administración del SIEM.
+- **Inconveniente:** el host necesita una ruta estática y cada servicio nuevo, su regla.
+
+## 014 - Disco de SIEM01 sin cifrar
+
+- **Fecha:** 2026-12-30
+- **Decisión:** no usar LUKS ni LVM.
+- **Motivo:** son datos ficticios, y LUKS pediría una clave en cada arranque.
+- **Inconveniente:** en una empresa real, un SIEM guarda registros sensibles y convendría cifrarlo.

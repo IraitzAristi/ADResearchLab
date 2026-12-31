@@ -7,7 +7,7 @@ SIEM01 recoge y analiza los eventos de los equipos del laboratorio. Está en la 
 | Sistema | Ubuntu Server 24.04.5 LTS |
 | SIEM | Wazuh 5.0.0, todo en una máquina |
 | RAM / CPU / disco | 8 GB / 4 vCPU / 120 GB dinámico |
-| Red | `ADLAB_SOC`, un solo adaptador virtio-net |
+| Red | `ADLAB_SOC`, un solo adaptador |
 | IP | `10.10.30.10/24` |
 | Panel web | `https://10.10.30.10`, desde MGMT |
 | Agentes | [DC01](dc01.md) y [WS01](ws01.md) |
@@ -19,7 +19,7 @@ SIEM01 recoge y analiza los eventos de los equipos del laboratorio. Está en la 
 
 - Tipo Ubuntu de 64 bits, **sin EFI**.
 - Instalación desatendida desmarcada.
-- Adaptador virtio-net en la red interna `ADLAB_SOC`.
+- Adaptador Intel en la red interna `ADLAB_SOC`.
 
 ![Sistema](screenshots/siem01/01-siem01-os.png)
 ![Hardware](screenshots/siem01/02-siem01-hardware.png)
@@ -65,14 +65,14 @@ Comprobación de red, disco, memoria e Internet:
 
 ```bash
 ip a
-df -h /
+df -h
 free -h
-ping -c 3 ubuntu.com
+ping -c 4 ubuntu.com
 ```
 
 ![Comprobación](screenshots/siem01/06-siem01-check.png)
 
-Se actualiza el sistema y se crea el snapshot `01-ubuntu-base`:
+Se actualiza el sistema y se crea el snapshot `01-install-base`:
 
 ```bash
 sudo apt update && sudo apt upgrade -y

@@ -18,9 +18,9 @@ Un ataque documentado de principio a fin: ejecución, logs, regla Sigma probada 
 | DC01 y dominio `adlab.test` | Probado |
 | OU, usuarios, grupos y DHCP | Probado |
 | WS01 unido al dominio | Probado |
-| Políticas de grupo (GPO) | Pendiente |
 | SIEM01 (Wazuh) con DC01 y WS01 | Probado |
-| Sysmon y auditoría | Pendiente |
+| Auditoría y Sysmon en DC01, visibles en Wazuh | Probado |
+| Sysmon en WS01 | En curso |
 | ATTACK01 aislado en su red | Probado |
 | Primer ataque: Kerberoasting | Pendiente |
 
@@ -30,7 +30,7 @@ Estados: Pendiente, En curso, Probado.
 
 - [Arquitectura](docs/architecture.md)
 - [FW01: instalación, red y reglas](docs/fw01.md)
-- [DC01: dominio, usuarios y DHCP](docs/dc01.md)
+- [DC01: dominio, usuarios, DHCP y auditoría](docs/dc01.md)
 - [WS01: equipo de empleado](docs/ws01.md)
 - [SIEM01: Wazuh](docs/siem01.md)
 - [ATTACK01: Kali Linux](docs/attack01.md)

@@ -11,7 +11,7 @@ SIEM01 recoge y analiza los eventos de los equipos del laboratorio. Está en la 
 | IP | `10.10.30.10/24` |
 | Panel web | `https://10.10.30.10`, desde MGMT |
 | Agentes | [DC01](dc01.md) y [WS01](ws01.md) |
-| Estado | Instalado, con dos agentes conectados |
+| Estado | Recibe eventos de Windows y Sysmon |
 
 **Requisito:** la red SOC configurada en [FW01](fw01.md).
 
@@ -145,7 +145,68 @@ En WS01 se autoriza con la cuenta local `localadmin`, para no exponer credencial
 
 Snapshot `03-agents-connected`, creado a la vez que los de FW01, DC01 y WS01 para poder restaurar todo el laboratorio en el mismo punto.
 
-## 6. Problemas encontrados
+## 6. Recogida de Sysmon
+
+De fábrica, el agente solo lee los canales Application, Security y System. Sysmon se añade una vez para todo el grupo, en **Agents management > Groups > default > Edit group configuration**:
+
+```xml
+<agent_config os="Windows">
+  <localfile>
+    <location>Microsoft-Windows-Sysmon/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+</agent_config>
+```
+
+El bloque va debajo del comentario de ejemplo. Dentro de él no tendría efecto.
+
+![Configuración del grupo](screenshots/siem01/12-sysmon-group-config.png)
+
+Los agentes la reciben en unos minutos, o al reiniciar el servicio. Comprobación en DC01:
+
+```powershell
+Restart-Service WazuhSvc
+Get-Content "C:\Program Files (x86)\ossec-agent\shared\agent.conf" -Tail 8
+Select-String -Path "C:\Program Files (x86)\ossec-agent\ossec.log" -Pattern "Sysmon"
+```
+
+El registro debe mostrar `Analyzing event log: 'Microsoft-Windows-Sysmon/Operational'`.
+
+## 7. Prueba de extremo a extremo
+
+En DC01 se ejecuta `whoami /groups` y se busca en **Explore > Discover**:
+
+```text
+event.dataset: sysmon and process.executable: *whoami.exe
+```
+
+| Campo | Valor |
+|---|---|
+| `host.name` | `DC01.adlab.test` |
+| `process.command_line` | `"C:\Windows\system32\whoami.exe" /groups` |
+| `process.parent.name` | `powershell.exe` |
+| `process.parent.user.name` | `ADLAB\Administrator` |
+
+![Evento de Sysmon](screenshots/siem01/13-wazuh-sysmon-whoami.png)
+
+Los tickets de Kerberos se buscan con:
+
+```text
+event.code: 4769
+```
+
+| Dato | Campo en Wazuh | Valor normal |
+|---|---|---|
+| Quién lo pide | `user.name` | `DC01$@ADLAB.TEST` |
+| Servicio | `service.name` | `DC01$` |
+| Origen | `source.ip` | `::1` |
+| Cifrado | `event.reason` | `AES256-CTS-HMAC-SHA1-96` |
+
+![Evento 4769 en Wazuh](screenshots/siem01/14-wazuh-4769.png)
+
+Estos campos son la base de la futura detección de Kerberoasting.
+
+## 8. Problemas encontrados
 
 ### El instalador no avanza al descargar el indexer
 
@@ -182,8 +243,6 @@ Un *timeout* apunta a un firewall que descarta el tráfico. Si el servicio estuv
 
 **Solución:** desinstalar el agente del host, restaurar el snapshot `02-wazuh-installed` y repetir el proceso con un token nuevo. Desde entonces se ejecuta `hostname` antes de cada instalación.
 
-## 7. Pendiente
+## 9. Pendiente
 
-- Instalar Sysmon en DC01 y WS01.
-- Configurar la auditoría de Kerberos.
 - Crear las primeras reglas de detección.

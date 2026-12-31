@@ -114,3 +114,18 @@ Una entrada por decisión importante: qué se decidió, por qué y qué inconven
 - **Alternativas:** instalar desde la ISO o reutilizar una máquina existente.
 - **Motivo:** es rápida de desplegar, fácil de reproducir y parte de un estado limpio.
 - **Inconveniente:** trae credenciales públicas que hay que cambiar antes de usarla.
+
+## 016 - Auditoría por GPO en los controladores de dominio
+
+- **Fecha:** 2026-12-31
+- **Decisión:** crear una GPO propia vinculada a `Domain Controllers`, sin modificar la que trae Windows.
+- **Motivo:** se puede desvincular si da problemas, y se aplicará a cualquier controlador nuevo.
+- **Inconveniente:** sustituye la auditoría anterior, así que debe incluir también las categorías básicas.
+
+## 017 - Misma configuración de Sysmon en todos los equipos
+
+- **Fecha:** 2026-12-31
+- **Decisión:** usar la plantilla de SwiftOnSecurity en DC01 y WS01, verificada por hash.
+- **Alternativas:** Sysmon sin configuración o una propia desde cero.
+- **Motivo:** es pública, está comentada y reduce el ruido.
+- **Inconveniente:** es genérica y puede necesitar ajustes para cada ejercicio.

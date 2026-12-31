@@ -38,7 +38,7 @@ El host usa la IP 10.10.60.2 dentro de MGMT y llega a SOC con una ruta estática
 | DC01 | Windows Server 2022 | 4 GB | 2 | 80 GB |
 | WS01 | Windows 11 | 4 GB | 3 | 80 GB |
 | SIEM01 | Ubuntu Server + Wazuh | 8 GB | 4 | 120 GB |
-| ATTACK01 | Kali Linux | 4 GB | 2 | 60 GB |
+| ATTACK01 | Kali Linux 2026.4 | 4 GB | 2 | Imagen oficial |
 
 ## Direcciones de CORP
 
@@ -50,7 +50,7 @@ El host usa la IP 10.10.60.2 dentro de MGMT y llega a SOC con una ruta estática
 
 ## Política entre zonas
 
-ATTACK no tiene reglas, así que su tráfico está bloqueado por defecto. MGMT conserva la regla de acceso que crea OPNsense para su LAN. Cada permiso se añade a esta tabla al crearlo.
+ATTACK solo sale a Internet y no llega a ninguna otra red. MGMT conserva la regla de acceso que crea OPNsense para su LAN. Cada permiso se añade a esta tabla al crearlo.
 
 | Origen | Destino | Puerto | Motivo |
 |---|---|---|---|
@@ -61,8 +61,11 @@ ATTACK no tiene reglas, así que su tráfico está bloqueado por defecto. MGMT c
 | SOC | FW01 | 53 TCP/UDP | Resolución DNS |
 | SOC | FW01 | ICMP | Comprobar conexión |
 | SOC | Internet | Todos | Actualizaciones |
+| ATTACK | FW01 | 53 TCP/UDP | Resolución DNS |
+| ATTACK | FW01 | ICMP | Comprobar conexión |
+| ATTACK | Internet | Todos | Actualizar herramientas |
 
-CORP y SOC tienen bloqueado y registrado el acceso a cualquier otra red privada.
+CORP, SOC y ATTACK tienen bloqueado y registrado el acceso a cualquier otra red privada.
 
 ## Recogida de eventos
 

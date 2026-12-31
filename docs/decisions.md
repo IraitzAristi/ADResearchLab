@@ -106,3 +106,11 @@ Una entrada por decisión importante: qué se decidió, por qué y qué inconven
 - **Decisión:** no usar LUKS ni LVM.
 - **Motivo:** son datos ficticios, y LUKS pediría una clave en cada arranque.
 - **Inconveniente:** en una empresa real, un SIEM guarda registros sensibles y convendría cifrarlo.
+
+## 015 - Imagen oficial de Kali
+
+- **Fecha:** 2026-12-30
+- **Decisión:** usar la máquina preparada por Kali para VirtualBox.
+- **Alternativas:** instalar desde la ISO o reutilizar una máquina existente.
+- **Motivo:** es rápida de desplegar, fácil de reproducir y parte de un estado limpio.
+- **Inconveniente:** trae credenciales públicas que hay que cambiar antes de usarla.

@@ -28,6 +28,7 @@ wg*.conf
 *.dit
 *.hive
 hashes*
+*.hash
 
 # Evidencias sin revisar y copias de configuración
 private/

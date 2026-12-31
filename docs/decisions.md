@@ -129,3 +129,26 @@ Una entrada por decisión importante: qué se decidió, por qué y qué inconven
 - **Alternativas:** Sysmon sin configuración o una propia desde cero.
 - **Motivo:** es pública, está comentada y reduce el ruido.
 - **Inconveniente:** es genérica y puede necesitar ajustes para cada ejercicio.
+
+## 018 - Reglas temporales para los ataques
+
+- **Fecha:** 2026-12-31
+- **Decisión:** abrir desde ATTACK solo los puertos de cada ejercicio, con prefijo `TEMP`, y desactivarlos al terminar.
+- **Alternativas:** permitir todo el acceso de ATTACK a CORP.
+- **Motivo:** muestra qué necesita realmente cada ataque y mantiene el aislamiento el resto del tiempo.
+- **Inconveniente:** hay que preparar el firewall antes de cada ejercicio.
+
+## 019 - Regla de detección propia
+
+- **Fecha:** 2026-12-31
+- **Decisión:** escribir la regla de Kerberoasting a partir del evento obtenido en el laboratorio.
+- **Alternativas:** copiar la de SigmaHQ o usar solo las de Wazuh.
+- **Motivo:** la de SigmaHQ exige un valor de `TicketOptions` distinto al de este ataque, y la de Wazuh avisa con cualquier ticket.
+- **Inconveniente:** no cubre el ataque con cifrado AES.
+
+## 020 - DC01 sin las actualizaciones de 2026
+
+- **Fecha:** 2026-12-31
+- **Decisión:** mantener DC01 en la compilación `20348.587` durante la v1.
+- **Motivo:** las actualizaciones de 2026 cambian el uso de RC4, y el ejercicio dejaría de ser reproducible.
+- **Inconveniente:** no representa un servidor al día. Solo es aceptable en un laboratorio aislado.

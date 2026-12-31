@@ -22,9 +22,18 @@ Un ataque documentado de principio a fin: ejecución, logs, regla Sigma probada 
 | Auditoría y Sysmon en DC01, visibles en Wazuh | Probado |
 | Sysmon en WS01 | En curso |
 | ATTACK01 aislado en su red | Probado |
-| Primer ataque: Kerberoasting | Pendiente |
+| Primer ataque: Kerberoasting | Probado |
 
 Estados: Pendiente, En curso, Probado.
+
+## Primer ejercicio: Kerberoasting
+
+Desde una cuenta sin privilegios se obtuvo la contraseña de una cuenta de servicio en menos de un segundo. Wazuh lo registraba como actividad normal, así que se creó una regla propia y se comprobaron dos mitigaciones repitiendo el ataque.
+
+- [Ejercicio completo](docs/kerberoasting.md)
+- [Regla de detección](detections/kerberoasting-rc4.yml)
+
+![Aviso de la regla propia](docs/screenshots/kerberoasting/13-finding-after.png)
 
 ## Documentación
 
@@ -34,6 +43,7 @@ Estados: Pendiente, En curso, Probado.
 - [WS01: equipo de empleado](docs/ws01.md)
 - [SIEM01: Wazuh](docs/siem01.md)
 - [ATTACK01: Kali Linux](docs/attack01.md)
+- [Kerberoasting](docs/kerberoasting.md)
 - [Decisiones técnicas](docs/decisions.md)
 - [Diario](docs/devlog/)
 - [Plantilla de ataque](docs/attack-template.md)

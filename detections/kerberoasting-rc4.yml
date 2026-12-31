@@ -1,0 +1,43 @@
+# Wazuh 5 (Sigma format, WCS fields). Explained in docs/kerberoasting.md
+id: 8c86d851-6041-4ead-867a-53d20ff610ca
+logsource:
+  product: adlab-kerberos
+  category: authentication
+tags:
+  - attack.credential-access
+  - attack.t1558.003
+falsepositives:
+  - Legacy services that only support RC4
+level: high
+status: experimental
+enabled: true
+detection:
+  selection:
+    event.code: '4769'
+    event.outcome: success
+    event.reason: RC4-HMAC
+  filter_machines:
+    service.name|endswith: '$'
+  filter_krbtgt:
+    service.name: krbtgt
+  condition: selection and not filter_machines and not filter_krbtgt
+metadata:
+  title: Possible Kerberoasting - {{user.name}} requested {{service.name}}
+  author: ROOTVEX
+  description: RC4 service ticket requested for a user account with an SPN.
+mitre:
+  tactic:
+    id:
+      - TA0006
+    name:
+      - Credential Access
+  technique:
+    id:
+      - T1558
+    name:
+      - Steal or Forge Kerberos Tickets
+  subtechnique:
+    id:
+      - T1558.003
+    name:
+      - Kerberoasting

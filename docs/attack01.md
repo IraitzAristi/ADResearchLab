@@ -101,6 +101,15 @@ mkdir -p ~/.config/autostart
 printf '[Desktop Entry]\nType=Application\nName=Teclado\nExec=sh -c "sleep 3; setxkbmap es"\n' > ~/.config/autostart/teclado.desktop
 ```
 
-## 7. Pendiente
+## 7. Ajustes para los ejercicios
 
-- Permitir el acceso a DC01 para el primer ejercicio.
+La zona horaria se cambia para poder comparar las horas con Wazuh, y el nombre del equipo se añade a `/etc/hosts`. Sin esto último, `sudo` muestra `unable to resolve host attack01`:
+
+```bash
+sudo timedatectl set-timezone Europe/Madrid
+echo "127.0.1.1 attack01" | sudo tee -a /etc/hosts
+```
+
+## 8. Ejercicios
+
+- [Kerberoasting](kerberoasting.md)

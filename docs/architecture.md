@@ -50,7 +50,7 @@ El host usa la IP 10.10.60.2 dentro de MGMT y llega a SOC con una ruta estática
 
 ## Política entre zonas
 
-ATTACK solo sale a Internet y no llega a ninguna otra red. MGMT conserva la regla de acceso que crea OPNsense para su LAN. Cada permiso se añade a esta tabla al crearlo.
+ATTACK solo sale a Internet y no llega a ninguna otra red, salvo con reglas temporales durante cada ejercicio. MGMT conserva la regla de acceso que crea OPNsense para su LAN. Cada permiso se añade a esta tabla al crearlo.
 
 | Origen | Destino | Puerto | Motivo |
 |---|---|---|---|

@@ -204,7 +204,7 @@ event.code: 4769
 
 ![Evento 4769 en Wazuh](screenshots/siem01/14-wazuh-4769.png)
 
-Estos campos son la base de la futura detección de Kerberoasting.
+Estos campos son la base de la detección de [Kerberoasting](kerberoasting.md).
 
 ## 8. Problemas encontrados
 
@@ -243,6 +243,12 @@ Un *timeout* apunta a un firewall que descarta el tráfico. Si el servicio estuv
 
 **Solución:** desinstalar el agente del host, restaurar el snapshot `02-wazuh-installed` y repetir el proceso con un token nuevo. Desde entonces se ejecuta `hostname` antes de cada instalación.
 
-## 9. Pendiente
+## 9. Reglas propias
 
-- Crear las primeras reglas de detección.
+Wazuh separa el contenido en espacios: **Standard** contiene el que trae de serie, y el propio pasa por **Draft**, **Test** y **Custom**. Una regla solo genera avisos cuando un detector la ejecuta.
+
+| Regla | Integración y detector | Archivo |
+|---|---|---|
+| Possible Kerberoasting | `adlab-kerberos` | [`kerberoasting-rc4.yml`](../detections/kerberoasting-rc4.yml) |
+
+El proceso completo está en [Kerberoasting](kerberoasting.md). El snapshot `04-kerberoast-rule` incluye la regla y su detector.

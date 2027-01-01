@@ -152,3 +152,11 @@ Una entrada por decisión importante: qué se decidió, por qué y qué inconven
 - **Decisión:** mantener DC01 en la compilación `20348.587` durante la v1.
 - **Motivo:** las actualizaciones de 2026 cambian el uso de RC4, y el ejercicio dejaría de ser reproducible.
 - **Inconveniente:** no representa un servidor al día. Solo es aceptable en un laboratorio aislado.
+
+## 021 - Una versión por ataque
+
+- **Fecha:** 2027-01-01
+- **Decisión:** publicar cada ataque terminado como una versión, de la v1.0 a la v1.4.
+- **Alternativas:** una única v1 con todos los ataques.
+- **Motivo:** cada versión queda completa por sí sola, y se ve el avance del proyecto.
+- **Inconveniente:** hay que mantener al día el README y la hoja de ruta en cada versión.

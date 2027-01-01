@@ -1,53 +1,55 @@
 # ADResearchLab
 
-Laboratorio virtual de Active Directory para ejecutar ataques controlados, detectarlos y documentar cómo mitigarlos.
+Laboratorio de Active Directory donde ejecuto ataques reales, los detecto con reglas propias y compruebo cómo se mitigan.
 
-> Todo se ejecuta en un entorno propio y aislado, con fines educativos.
+**Tecnologías:** Active Directory · OPNsense · Wazuh · Sysmon · Sigma · Kali Linux · VirtualBox
 
-## Objetivo de la v1
+## Ataques
 
-Un ataque documentado de principio a fin: ejecución, logs, regla Sigma probada y mitigación.
+| Versión | Ataque | Resultado | Detección | Mitigación probada |
+|---|---|---|---|---|
+| **v1.0** ✅ | [**Kerberoasting**](docs/kerberoasting.md) | Contraseña de un servicio en menos de 1 s, desde una cuenta sin privilegios | [Regla Sigma propia](detections/kerberoasting-rc4.yml) | Contraseña aleatoria y solo AES |
+| v1.1 | AS-REP Roasting | Planificado | | |
+| v1.2 | Password Spraying | Planificado | | |
+| v1.3 | Movimiento lateral | Planificado | | |
+| v1.4 | DCSync | Planificado | | |
 
-## Estado
+Cada ataque incluye la ejecución, los logs, la regla, la mitigación y **lo que la detección no cubre**.
 
-| Módulo | Estado |
-|---|---|
-| Comprobación del host | Probado |
-| FW01 (OPNsense): red base | Probado |
-| FW01: reglas de CORP, SOC y ATTACK | Probado |
-| DC01 y dominio `adlab.test` | Probado |
-| OU, usuarios, grupos y DHCP | Probado |
-| WS01 unido al dominio | Probado |
-| SIEM01 (Wazuh) con DC01 y WS01 | Probado |
-| Auditoría y Sysmon en DC01, visibles en Wazuh | Probado |
-| Sysmon en WS01 | En curso |
-| ATTACK01 aislado en su red | Probado |
-| Primer ataque: Kerberoasting | Probado |
-
-Estados: Pendiente, En curso, Probado.
-
-## Primer ejercicio: Kerberoasting
-
-Desde una cuenta sin privilegios se obtuvo la contraseña de una cuenta de servicio en menos de un segundo. Wazuh lo registraba como actividad normal, así que se creó una regla propia y se comprobaron dos mitigaciones repitiendo el ataque.
-
-- [Ejercicio completo](docs/kerberoasting.md)
-- [Regla de detección](detections/kerberoasting-rc4.yml)
+**Ejemplo:** Wazuh mostraba el Kerberoasting igual que la actividad normal (`informational`). Con la regla propia, destaca como `high`:
 
 ![Aviso de la regla propia](docs/screenshots/kerberoasting/13-finding-after.png)
 
+## Laboratorio
+
+```mermaid
+flowchart LR
+    ATTACK01[ATTACK01<br/>Kali Linux] --> FW01{FW01<br/>OPNsense}
+    FW01 --> CORP[DC01 y WS01<br/>Dominio adlab.test]
+    CORP -->|eventos| FW01
+    FW01 --> SIEM01[SIEM01<br/>Wazuh]
+```
+
+Cinco máquinas en redes separadas. El atacante está aislado, y el firewall abre solo los puertos que necesita cada ejercicio.
+
+## Hoja de ruta
+
+| Versión | Objetivo | Estado |
+|---|---|---|
+| **v1.0 a v1.4** | Cinco ataques a Active Directory, detectados y mitigados | En curso: 1 de 5 |
+| **v1.5** | Servidor SQL, cuentas gMSA y delegaciones de Kerberos | Planificado |
+| **v1.6** | Certificados con AD CS y enumeración por ADWS | Planificado |
+| **v2** | Ataque encadenado desde fuera, a través de una DMZ | Planificado |
+| **v3** | Windows Server 2025, dMSA, sede remota por VPN e inteligencia de amenazas | Planificado |
+
+[Hoja de ruta detallada](docs/roadmap.md)
+
 ## Documentación
 
-- [Arquitectura](docs/architecture.md)
-- [FW01: instalación, red y reglas](docs/fw01.md)
-- [DC01: dominio, usuarios, DHCP y auditoría](docs/dc01.md)
-- [WS01: equipo de empleado](docs/ws01.md)
-- [SIEM01: Wazuh](docs/siem01.md)
-- [ATTACK01: Kali Linux](docs/attack01.md)
-- [Kerberoasting](docs/kerberoasting.md)
-- [Decisiones técnicas](docs/decisions.md)
-- [Diario](docs/devlog/)
-- [Plantilla de ataque](docs/attack-template.md)
+| Tema | Enlaces |
+|---|---|
+| Diseño | [Arquitectura](docs/architecture.md) · [Decisiones técnicas](docs/decisions.md) |
+| Máquinas | [FW01](docs/fw01.md) · [DC01](docs/dc01.md) · [WS01](docs/ws01.md) · [SIEM01](docs/siem01.md) · [ATTACK01](docs/attack01.md) |
+| Proceso | [Diario](docs/devlog/) · [Plantilla de ataque](docs/attack-template.md) |
 
-## Más adelante
-
-Raspberry Pi como sede remota por VPN, Samba4, CTI, asistente SOC con IA, DMZ y VLAN 802.1Q.
+> Todo se ejecuta en un entorno propio y aislado, con fines educativos.

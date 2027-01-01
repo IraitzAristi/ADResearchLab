@@ -43,7 +43,7 @@ El escenario parte de una cuenta de empleado ya comprometida (*assumed breach*).
 | Contraseña débil en esa cuenta | Presente en la lista `rockyou` |
 | Acceso al controlador de dominio | DNS (53), Kerberos (88) y LDAP (389) |
 
-`sql01` no existe. Basta con que el SPN esté registrado, igual que ocurre con los servicios retirados cuya cuenta sigue activa.
+El SPN apunta a `sql01`, un servidor distinto de DC01 que todavía no existe en el laboratorio. El ataque no lo necesita: DC01 emite el ticket y ATTACK01 nunca se conecta al servidor SQL. Basta con que el SPN esté registrado, igual que ocurre con los servicios retirados cuya cuenta sigue activa.
 
 ![Cuenta de servicio](screenshots/kerberoasting/01-svc-account.png)
 ![SPN de la cuenta](screenshots/kerberoasting/02-svc-spn.png)
@@ -228,7 +228,7 @@ AES es unas 210 veces más lento porque deriva la clave con PBKDF2 y 4.096 itera
 ## 7. Limitaciones y problemas encontrados
 
 - **DC01 no tiene las actualizaciones de 2026.** Es la compilación `20348.587`. Desde abril de 2026, los controladores actualizados asumen AES cuando la cuenta no define su cifrado ([Microsoft](https://support.microsoft.com/en-us/servicing/os/windows/2025/11/how-to-manage-kerberos-kdc-usage-of-rc4-for-service-account-ticket-issuance-changes-related-to-cve-2)). El ataque en RC4 reproduce un servidor sin actualizar.
-- **La regla no detecta el ataque en AES.** Se comprobó en la última prueba: solo quedó el aviso `informational`. Para cubrirlo habría que vigilar cuentas que piden muchos tickets o crear una cuenta señuelo con SPN que nadie deba usar.
+- **La regla no detecta el ataque en AES.** Se comprobó en la última prueba: solo quedó el aviso `informational`. Para cubrirlo habría que vigilar cuentas que piden muchos tickets o crear una cuenta señuelo con SPN que nadie deba usar. Está previsto para la v1.1 en la [hoja de ruta](roadmap.md).
 
   La captura muestra dos ataques: el de las 19:23, en RC4, con el aviso `high`; y el de las 19:37, en AES, sin él.
 
